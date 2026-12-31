@@ -1,4 +1,4 @@
-const API = 'http://127.0.0.1:8000';
+const API = 'https://cargo-intelligence.onrender.com';
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '—').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const level = v => String(v ?? '').toLowerCase().split(' ')[0];
