@@ -1,4 +1,13 @@
 async function renderHistory() {
+
+  $('histImages').innerHTML = `
+    <p class="muted">Connecting to the server and loading saved inspections...</p>
+  `;
+
+  $('histRisks').innerHTML = `
+    <p class="muted">Loading saved risk predictions...</p>
+  `;
+
   try {
     // Get permanent inspection and risk records from the backend
     const [imageData, riskData] = await Promise.all([

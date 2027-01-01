@@ -65,8 +65,18 @@ function formatDate(value) {
     ? '—'
     : date.toLocaleString();
 }
-
 async function renderDashboard() {
+
+  // Show loading message while the backend wakes up
+  $('stats').innerHTML = `
+    <div class="card">
+      <strong>Waking up Cargo Intelligence...</strong>
+      <p class="muted">
+        Connecting to the server. This may take a few seconds.
+      </p>
+    </div>
+  `;
+
   try {
     // Fetch permanent records from Supabase through FastAPI
     const [imageData, riskData] = await Promise.all([
